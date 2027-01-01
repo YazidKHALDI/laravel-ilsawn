@@ -46,6 +46,10 @@ class LaravelIlsawnServiceProvider extends PackageServiceProvider
 
         Livewire::component('ilsawn-translations-table', TranslationsTable::class);
 
+        // Livewire only re-runs middleware it knows about on its update requests. Without this,
+        // a page that was already open keeps working after the user's access is revoked.
+        Livewire::addPersistentMiddleware(Authorize::class);
+
         Blade::directive('ilsawnTranslations', function (): string {
             return <<<'PHP'
             <?php

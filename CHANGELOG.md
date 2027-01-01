@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.2.0 - 2027-01-01
+
+### Security
+
+- **Access is checked on every Livewire request** — the `LaravelIlsawn::auth()` callback (or the
+  legacy `viewIlsawn` gate) only ran when the page was loaded. Someone whose access was revoked
+  could keep editing translations from a page that was already open. They now get a 403.
+- **Livewire 3.8.12+ or 4.4.14+ is required** — earlier releases have known vulnerabilities,
+  including a critical remote code execution in 4.3.2 to 4.4.13
+  ([GHSA-cj62-77f8-5j8p](https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p)).
+  Run `composer update yazidkhaldi/laravel-ilsawn livewire/livewire` to upgrade.
+
+### Changed
+
+- The test suite now also runs on Laravel 13.
+
 ## v1.1.1 - 2026-11-08
 
 ### Fixed
