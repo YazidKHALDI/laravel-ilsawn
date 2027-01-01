@@ -26,7 +26,7 @@ Comes with a Livewire management UI, an Inertia.js integration, and JS adapters 
 
 - PHP 8.2+
 - Laravel 11, 12, or 13
-- Livewire 3 or 4
+- Livewire 3.8.12+ or 4.4.14+ (earlier releases have known security vulnerabilities)
 
 ---
 
