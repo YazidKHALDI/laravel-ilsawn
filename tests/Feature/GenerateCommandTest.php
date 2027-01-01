@@ -8,6 +8,11 @@ beforeEach(function () {
     File::ensureDirectoryExists(dirname($this->csvPath));
     File::ensureDirectoryExists(lang_path());
 
+    // Testbench ships its own lang/en.json — start without any JSON files
+    foreach ((array) config('ilsawn.locales', []) as $locale) {
+        @unlink(lang_path("{$locale}.json"));
+    }
+
     // Default CSV — one row with translations in all locales
     writeCsvFile($this->csvPath, [
         ['key', 'en', 'fr', 'ar'],
